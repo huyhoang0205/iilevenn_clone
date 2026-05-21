@@ -23,11 +23,7 @@ const nav = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  // const { user, logout } = useAuth()
-  const user = {
-    name: 'John Doe',
-    email: 'zLb6O@example.com',
-  }, logout = () => {}
+  const { user, logout } = useAuth()
 
   return (
     <div className="flex min-h-screen">
@@ -67,7 +63,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="border-t border-border/50 p-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13px] transition-colors hover:bg-foreground/[0.04]">
+              <button className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13px] transition-colors hover:bg-foreground/4">
                 <div className="flex size-6 items-center justify-center rounded-full bg-foreground/10 text-[11px] font-semibold uppercase">
                   {user?.name?.charAt(0) || 'U'}
                 </div>

@@ -5,7 +5,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from .config import settings
-from .engines import kokoro
+from .engines import kokoro_engineer as kokoro
 
 logging.basicConfig(
     level=getattr(logging, settings.log_level.upper(), logging.INFO),

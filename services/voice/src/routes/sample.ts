@@ -71,6 +71,7 @@ export async function sampleRoutes(app: FastifyInstance) {
         voiceId,
         fileName: file.filename,
         mimeType: file.mimetype,
+        durationMs:0,
         sizesBytes: buffer.length,
         storagePath,
       })

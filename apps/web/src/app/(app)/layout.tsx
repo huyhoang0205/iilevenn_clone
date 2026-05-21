@@ -28,8 +28,7 @@ function ProtectedGuard({ children }: { children: React.ReactNode }) {
 }
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  return <AppShell>{children}</AppShell>
-  (
+  return (
     <AuthProvider>
       <ProtectedGuard>{children}</ProtectedGuard>
     </AuthProvider>

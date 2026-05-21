@@ -10,13 +10,13 @@ const quickActions = [
   {
     title: 'Voice Library',
     description: 'Browse community voices',
-    href: '/voices/library',
+    href: '/voice/library',
     icon: Library,
   },
   {
     title: 'My Voices',
     description: 'Manage your custom voices',
-    href: '/voices',
+    href: '/voice',
     icon: Mic,
   },
   {
@@ -28,11 +28,7 @@ const quickActions = [
 ]
 
 export default function DashboardPage() {
-  // const { user } = useAuth()
-  const user = {
-    name: 'John Doe',
-    email: 'zLb6O@example.com',
-  }
+  const { user } = useAuth()
   return (
     <div className="p-8">
       <div className="relative mb-10 overflow-hidden rounded-xl border border-border/50 bg-card/50 px-8 py-10">
@@ -68,9 +64,9 @@ export default function DashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {quickActions.map(({ title, description, href, icon: Icon }) => (
           <Link key={href} href={href}>
-            <Card className="transition-colors hover:border-border hover:bg-foreground/[0.02]">
+            <Card className="transition-colors hover:border-border hover:bg-foreground/2">
               <CardHeader>
-                <div className="flex size-10 items-center justify-center rounded-lg bg-foreground/[0.08]">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-foreground/8">
                   <Icon className="size-5 text-foreground" />
                 </div>
                 <CardTitle className="text-base">{title}</CardTitle>

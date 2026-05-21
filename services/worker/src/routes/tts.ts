@@ -37,6 +37,13 @@ export async function ttsRoutes(app: FastifyInstance) {
       ),
     })
 
+    if (!voice) {
+      return reply.status(404).send({
+        success: false,
+        error: { code: 'NOT_FOUND', message: 'Voice not found' },
+      })
+    }
+
     // Create the job record
     const [job] = await db
       .insert(ttsJobs)
@@ -88,7 +95,7 @@ export async function ttsRoutes(app: FastifyInstance) {
       })
 
       if (audioFile) {
-        downloadUrl = await getPresignedUrl(audioFile.fileName)
+        downloadUrl = await getPresignedUrl(audioFile.storagePath)
       }
     }
 

@@ -37,7 +37,7 @@ interface PaginatedData {
   totalPages: number
 }
 export default function VoiceLibraryPage() {
-  //   const { accessToken } = useAuth()
+  const { accessToken } = useAuth()
   const [voices, setVoices] = useState<LibraryVoice[]>([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(false)
@@ -49,34 +49,34 @@ export default function VoiceLibraryPage() {
 
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(null)
 
-  //   useEffect(() => {
-  //     if (debounceRef.current) clearTimeout(debounceRef.current)
+    useEffect(() => {
+      if (debounceRef.current) clearTimeout(debounceRef.current)
 
-  //     debounceRef.current = setTimeout(
-  //       async () => {
-  //         setLoading(true)
-  //         const query = qs({
-  //           search: search || undefined,
-  //           language: language || undefined,
-  //           gender: gender || undefined,
-  //           category: category || undefined,
-  //         })
-  //         const res = await api<PaginatedData>(`/library${query}`, {
-  //           token: accessToken || undefined,
-  //         })
-  //         if (res.success && res.data) {
-  //           setVoices(res.data.items)
-  //           setTotal(res.data.total)
-  //         }
-  //         setLoading(false)
-  //       },
-  //       search ? 300 : 0,
-  //     )
+      debounceRef.current = setTimeout(
+        async () => {
+          setLoading(true)
+          const query = qs({
+            search: search || undefined,
+            language: language || undefined,
+            gender: gender || undefined,
+            category: category || undefined,
+          })
+          const res = await api<PaginatedData>(`/library${query}`, {
+            token: accessToken || undefined,
+          })
+          if (res.success && res.data) {
+            setVoices(res.data.items)
+            setTotal(res.data.total)
+          }
+          setLoading(false)
+        },
+        search ? 300 : 0,
+      )
 
-  //     return () => {
-  //       if (debounceRef.current) clearTimeout(debounceRef.current)
-  //     }
-  //   }, [search, language, gender, category, accessToken])
+      return () => {
+        if (debounceRef.current) clearTimeout(debounceRef.current)
+      }
+    }, [search, language, gender, category, accessToken])
 
   return (
     <div className="p-8">

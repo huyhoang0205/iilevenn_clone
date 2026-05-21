@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-// import { useAuth } from '@/lib/auth'
+import { useAuth } from '@/lib/auth'
 import { api } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -24,32 +24,20 @@ interface Voice {
 }
 
 export default function MyVoicesPage() {
-  //   const { accessToken } = useAuth()
-  const accessToken = ''
+  const { accessToken } = useAuth()
   const router = useRouter()
 
   const [voices, setVoices] = useState<Voice[]>([])
   const [loading, setLoading] = useState(false)
   const [showCreate, setShowCreate] = useState(false)
 
-  const fetchVoices = useCallback(async () => {
-    setLoading(true)
-    const res = await api<{ voices: Voice[] }>('/voices', {
-      token: accessToken || undefined,
-    })
-    if (res.success && res.data) {
-      setVoices(res.data.voices)
-    }
-    setLoading(false)
-  }, [accessToken])
-
   useEffect(() => {
     let cancelled = false
-    api<{ voices: Voice[] }>('/voices', {
+    api<{ voice: Voice[] }>('/voices', {
       token: accessToken || undefined,
     }).then((res) => {
       if (!cancelled && res.success && res.data) {
-        setVoices(res.data.voices)
+        setVoices(res.data?.voice)
       }
       if (!cancelled) setLoading(false)
     })
@@ -136,7 +124,7 @@ export default function MyVoicesPage() {
         open={showCreate}
         onOpenChange={setShowCreate}
         onCreated={(voice) => {
-          router.push(`/voices/${voice.id}`)
+          router.push(`/voice/${voice.id}`)
         }}
       />
     </div>

@@ -21,7 +21,7 @@ export async function api<T>(
     headers.Authorization = `Bearer ${token}`
   }
 
-  const res = await fetch(`${API_URL}`, { ...init, headers })
+  const res = await fetch(`${API_URL}${path}`, { ...init, headers })
   return res.json()
 }
 

@@ -203,8 +203,8 @@ def _get_pipeline(lang_code: str = 'a'):
     if _pipeline is None: 
         logger.info('Loading Kokoro pipeline (lang=%s)...', lang_code)
         start = time.monotonic()
-        from kokoro import Kpipeline
-        _pipeline = Kpipeline(lang_code)
+        from kokoro import KPipeline
+        _pipeline = KPipeline(lang_code)
         elapsed = time.monotonic() - start
         logger.info('Loaded Kokoro pipeline in %.1f seconds', elapsed)
     return _pipeline

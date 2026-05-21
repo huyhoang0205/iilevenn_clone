@@ -1,21 +1,67 @@
-api:
-  dashboard: true
-  insecure: true
+http:
+  routers:
+    auth:
+      rule: 'PathPrefix(`/api/auth`) || PathPrefix(`/api/api-keys`)'
+      entryPoints:
+        - web
+      service: auth
+      middlewares:
+        - cors-headers  
+        - strip-api
 
-entryPoints:
-  web:
-    address: ':80'
+    voice:
+      rule: 'PathPrefix(`/api/voices`) || PathPrefix(`/api/library`)'
+      entryPoints:
+        - web
+      service: voice
+      middlewares:
+        - cors-headers  
+        - strip-api
 
-providers:
-  docker:
-    endpoint: 'unix:///var/run/docker.sock'
-    exposedByDefault: false
-    network: iileven-network
-  file:
-    filename: /etc/traefik/dynamic.yml
-    watch: true
+    worker:
+      rule: 'PathPrefix(`/api/tts`)'
+      entryPoints:
+        - web
+      service: worker
+      middlewares:
+        - cors-headers  
+        - strip-api
 
-log:
-  level: INFO
+  services:
+    auth:
+      loadBalancer:
+        servers:
+          - url: 'http://host.docker.internal:3001'
 
-accessLog: {}
+    voice:
+      loadBalancer:
+        servers:
+          - url: 'http://host.docker.internal:3002'
+
+    worker:
+      loadBalancer:
+        servers:
+          - url: 'http://host.docker.internal:3003'
+
+  middlewares:
+    strip-api:
+      stripPrefix:
+        prefixes:
+          - '/api'
+
+    
+    cors-headers:
+      headers:
+        accessControlAllowOriginList:
+          - "http://localhost:3000"  
+        accessControlAllowMethods:
+          - "GET"
+          - "POST"
+          - "PUT"
+          - "DELETE"
+          - "OPTIONS"
+        accessControlAllowHeaders:
+          - "Content-Type"
+          - "Authorization"
+        # Dòng dưới đây cực kỳ quan trọng đối với yêu cầu Preflight (OPTIONS)
+        accessControlMaxAge: 100

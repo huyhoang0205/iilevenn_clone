@@ -24,6 +24,7 @@ export async function uploadFile(key: string, body: Buffer, contentType: string)
 }
 
 export async function getPresignedUrl(key: string, expiresIn = 3600) {
+  console.log("key:::",key);
   return getSignedUrl(
     s3,
     new GetObjectCommand({

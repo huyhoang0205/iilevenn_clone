@@ -18,7 +18,7 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
           <ThemeToggle />
         </div>
 
-        <div className="mx-auto w-full max-w-[400px]">
+        <div className="mx-auto w-full max-w-100">
           {/* Logo */}
           <div className="mb-8 flex items-center gap-2.5">
             <div className="flex size-8 items-center justify-center rounded-lg bg-foreground">
@@ -53,7 +53,7 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
 
         {/* Waveform visualization */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="flex items-center gap-[3px]">
+          <div className="flex items-center gap-0.75">
             {Array.from({ length: 48 }).map((_, i) => {
               const center = 24
               const dist = Math.abs(i - center) / center
@@ -61,7 +61,7 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
               return (
                 <div
                   key={i}
-                  className="w-[3px] rounded-full bg-white/20"
+                  className="w-0.75 rounded-full bg-white/20"
                   style={{ height: `${height}px` }}
                 />
               )

@@ -1,7 +1,6 @@
 packages:
   - "packages/*"
   - "services/*"
-  - "apps/*"
 allowBuilds:
   argon2: false
   core-js: true

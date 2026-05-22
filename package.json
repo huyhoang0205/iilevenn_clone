@@ -17,7 +17,6 @@
     "db:studio": "pnpm --filter @iilevenn/db studio",
     "dev:auth": "pnpm --filter @iilevenn/auth dev",
     "dev:voice": "pnpm --filter @iilevenn/voice dev",
-    "dev:web": "pnpm --filter @iilevenn/web dev",
     "dev:worker": "pnpm --filter @iilevenn/worker dev"
   },
   "keywords": [],

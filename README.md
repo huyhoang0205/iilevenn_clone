@@ -30,11 +30,6 @@
 
 ## 🛠️ Tech Stack
 
-### Frontend
-- **Next.js 16** · **React 19** · **TypeScript**
-- **Tailwind CSS 4** · **shadcn/ui** · **Radix UI**
-- **Framer Motion** · **WaveSurfer.js** · **Lucide Icons**
-
 ### Backend Services
 - **Fastify 5** — Auth, Voice, and Worker microservices
 - **Drizzle ORM** — Type-safe PostgreSQL access (`@iilevenn/db`)
@@ -130,14 +125,12 @@ Open **separate terminals** (or use a process manager like `tmux`):
 pnpm dev:auth      # Auth service  → http://localhost:3001
 pnpm dev:voice     # Voice service → http://localhost:3002
 pnpm dev:worker    # Worker service → http://localhost:3003
-pnpm dev:web       # Web app       → http://localhost:3000
 ```
 
 ### 7️⃣ Open the app
 
 | URL | Description |
 |-----|-------------|
-| 🖥️ [http://localhost:3000](http://localhost:3000) | Web application |
 | 🔀 [http://localhost/api](http://localhost/api) | API gateway (Traefik) |
 | 📊 [http://localhost:8080](http://localhost:8080) | Traefik dashboard |
 | 🐰 [http://localhost:15672](http://localhost:15672) | RabbitMQ management UI |
@@ -157,7 +150,6 @@ Default RabbitMQ credentials: `iileven` / `iileven_dev`
 | `pnpm db:migrate` | Run database migrations |
 | `pnpm db:seed` | Seed premade voices |
 | `pnpm db:studio` | Open Drizzle Studio |
-| `pnpm dev:web` | Start Next.js dev server |
 | `pnpm dev:auth` | Start Auth service |
 | `pnpm dev:voice` | Start Voice service |
 | `pnpm dev:worker` | Start Worker service |
@@ -170,14 +162,6 @@ Default RabbitMQ credentials: `iileven` / `iileven_dev`
 
 ```
 iilevenn/
-├── 📱 apps/
-│   └── web/                    # Next.js frontend (dashboard, TTS, voice UI)
-│       └── src/
-│           ├── app/            # App Router pages & layouts
-│           ├── components/     # UI components (shadcn, TTS, voice)
-│           ├── hooks/          # React hooks
-│           └── lib/            # API client, auth helpers
-│
 ├── 📦 packages/
 │   └── db/                     # Shared Drizzle schema, migrations, seed
 │       ├── drizzle/            # SQL migration files
@@ -200,7 +184,6 @@ iilevenn/
 
 | Service | Path | Role |
 |---------|------|------|
-| **Web** | `apps/web` | User-facing UI — login, dashboard, TTS studio, voice management |
 | **Auth** | `services/auth` | Register, login, refresh tokens, `/me`, API key CRUD |
 | **Voice** | `services/voice` | Voices, samples, public library |
 | **Worker** | `services/worker` | TTS job submission, RabbitMQ consumer, MinIO uploads |
